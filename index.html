@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С Днём Рождения, Хасик!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #07070f;
+      --bg2:    #0f0f1e;
+      --cyan:   #00e5ff;
+      --pink:   #ff1f6e;
+      --purple: #9b59ff;
+      --gold:   #f0c040;
+      --cream:  #fef0d8;
+      --text:   #d8d0f0;
+      --muted:  #5a5272;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ── Custom Cursor ── */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--cyan);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+      transition: background .3s;
+    }
+    .cursor-ring {
+      width: 34px; height: 34px;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: screen;
+      opacity: .45;
+    }
+
+    /* ── Particles ── */
+    #particles {
+      position: fixed; inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Side Nav ── */
+    .side-nav {
+      position: fixed;
+      right: 22px; top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side-nav a {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      display: block;
+      transition: all .35s;
+    }
+    .side-nav a.active, .side-nav a:hover {
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+      transform: scale(1.5);
+    }
+
+    /* ── Sections ── */
+    section {
+      min-height: 100vh;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    /* HERO PHOTOS */
+    .hero-photos {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 40px;
+    }
+
+    .hero-card {
+    position: absolute;
+    width: 220px;
+    height: 300px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transform: rotate(-8deg);
+    transition: transform 0.4s ease;
+    }
+
+    .hero-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    }
+
+    /* левая карточка */
+    .hero-card.left {
+    left: 10%;
+    top: -10px;
+    transform: rotate(-12deg);
+    }
+
+    /* правая карточка */
+    .hero-card.right {
+    right: 10%;
+    top: -10px;
+    transform: rotate(10deg);
+    }
+
+    /* hover эффект */
+    .hero-card:hover {
+    transform: rotate(0deg) scale(1.05);
+    z-index: 5;
+    }
+
+    #hero {
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+    .hero-tag {
+      font-style: italic;
+      font-size: clamp(13px, 1.8vw, 17px);
+      color: var(--gold);
+      letter-spacing: .45em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(100px, 10vw, 120px);
+      line-height: .85;
+      letter-spacing: .03em;
+      background: linear-gradient(135deg, var(--cyan) 0%, var(--purple) 48%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 0;
+      animation: fadeUp .9s .5s forwards, glitch 9s 2.5s infinite;
+    }
+
+    @keyframes glitch {
+      0%,91%,100% { filter: none; transform: none; }
+      92%  { filter: hue-rotate(80deg);  transform: translate(-3px,0); }
+      93%  { filter: hue-rotate(0);      transform: translate(4px,0); }
+      94%  { filter: hue-rotate(200deg); transform: translate(0,0); }
+      95%  { filter: none; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2.4vw, 26px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--cream);
+      margin-top: 22px;
+      line-height: 1.6;
+      opacity: 0;
+      animation: fadeUp .9s .8s forwards;
+    }
+
+    .hero-sub2 {
+      font-size: clamp(11px, 1.3vw, 14px);
+      color: var(--muted);
+      letter-spacing: .4em;
+      text-transform: uppercase;
+      margin-top: 14px;
+      opacity: 0;
+      animation: fadeUp .9s 1.05s forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      opacity: 0;
+      animation: fadeIn 1s 1.6s forwards;
+    }
+    .scroll-hint span { font-size: 10px; letter-spacing: .35em; color: var(--muted); text-transform: uppercase; }
+    .scroll-line {
+      width: 1px; height: 55px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes fadeUp  { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+    @keyframes pulse   { 0%,100% { opacity:.3; } 50% { opacity:1; } }
+
+    /* ══════════════════════════════
+       LETTER
+    ══════════════════════════════ */
+    #letter { padding: 80px 40px; }
+
+    .section-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12px;
+      letter-spacing: .55em;
+      color: var(--pink);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 110px; height: 1px;
+      background: linear-gradient(to right, transparent, var(--cyan), transparent);
+      margin: 40px auto;
+    }
+
+    .letter-body {
+      max-width: 640px;
+      font-size: clamp(18px, 2.4vw, 24px);
+      font-weight: 300;
+      line-height: 2;
+      color: var(--cream);
+      text-align: center;
+    }
+    .letter-body em   { color: var(--gold); font-style: italic; }
+    .letter-body strong { color: var(--cyan); font-weight: 600; font-style: normal; }
+
+    .letter-signature {
+      margin-top: 44px;
+      text-align: right;
+      max-width: 640px;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════
+       PHOTOS
+    ══════════════════════════════ */
+    #photos { padding: 80px 40px; }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 9vw, 96px);
+      line-height: .92;
+      text-align: center;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--cream));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-sub {
+      text-align: center;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 52px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 1160px;
+    }
+    @media (max-width: 1050px) { .photo-grid { grid-template-columns: repeat(4,1fr); } }
+    @media (max-width:  760px) { .photo-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width:  520px) { .photo-grid { grid-template-columns: repeat(2,1fr); } }
+
+    /* Card flip */
+    .photo-card {
+      aspect-ratio: 3/4;
+      perspective: 1000px;
+      cursor: none;
+    }
+    .card-inner {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform .65s cubic-bezier(.4,0,.2,1);
+      border-radius: 12px;
+    }
+    .photo-card:hover .card-inner { transform: rotateY(180deg); }
+
+    .card-front, .card-back {
+      position: absolute; inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .card-front {
+      background: var(--bg2);
+      border: 1px solid rgba(0,229,255,.13);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 10px; padding: 18px;
+    }
+    .card-front::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg,rgba(0,229,255,.03),rgba(255,31,110,.05));
+    }
+
+    /* Corner brackets */
+    .cc { position: absolute; width: 18px; height: 18px; }
+    .cc.tl { top:10px; left:10px;  border-top:1px solid var(--cyan); border-left:1px solid var(--cyan);  opacity:.35; }
+    .cc.tr { top:10px; right:10px; border-top:1px solid var(--pink); border-right:1px solid var(--pink); opacity:.35; }
+    .cc.bl { bottom:10px; left:10px;  border-bottom:1px solid var(--pink); border-left:1px solid var(--pink); opacity:.35; }
+    .cc.br { bottom:10px; right:10px; border-bottom:1px solid var(--cyan); border-right:1px solid var(--cyan); opacity:.35; }
+
+    .card-num  { font-family:'Bebas Neue',sans-serif; font-size:52px; color:rgba(0,229,255,.12); line-height:1; }
+    .card-date { font-size:12px; color:var(--cyan); letter-spacing:.2em; text-transform:uppercase; text-align:center; }
+    .card-hint { font-size:10px; color:var(--muted); letter-spacing:.18em; text-transform:uppercase; margin-top:6px; }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: #12122a;
+    }
+    .card-back img {
+      width:100%; height:100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-placeholder {
+      width:100%; height:100%;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      gap: 8px;
+      background: linear-gradient(135deg,#161630,#0a0a1a);
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      padding: 16px;
+    }
+    .card-placeholder .ph-icon { font-size: 28px; opacity: .4; }
+    .card-placeholder .ph-num  { font-family:'Bebas Neue'; font-size:22px; color:var(--purple); opacity:.6; }
+
+    /* Pagination */
+    .pagination {
+      display: flex; align-items: center; gap: 20px;
+      margin-top: 44px;
+    }
+    .page-btn {
+      background: none;
+      border: 1px solid var(--muted);
+      color: var(--text);
+      padding: 9px 22px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: .2em;
+      cursor: none;
+      border-radius: 4px;
+      transition: all .3s;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0,229,255,.18);
+    }
+    .page-btn:disabled { opacity: .28; }
+
+    .page-dots { display: flex; gap: 8px; }
+    .page-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+      cursor: none;
+      transition: all .3s;
+    }
+    .page-dot.active {
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      width: 22px;
+      border-radius: 3px;
+    }
+
+    /* ══════════════════════════════
+       REASONS
+    ══════════════════════════════ */
+    #reasons { padding: 80px 40px; }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px,1fr));
+      gap: 14px;
+      max-width: 980px;
+      margin-top: 52px;
+    }
+
+    .reason-card {
+      background: var(--bg2);
+      border: 1px solid rgba(155,89,255,.15);
+      border-radius: 12px;
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+      transition: all .4s;
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    .reason-card.visible { opacity: 1; transform: translateY(0); }
+    .reason-card:hover {
+      border-color: var(--purple);
+      box-shadow: 0 0 28px rgba(155,89,255,.14);
+      transform: translateY(-4px);
+    }
+    .reason-card::before {
+      content: '';
+      position: absolute; top:0; left:0; right:0; height:2px;
+      background: linear-gradient(to right, var(--purple), var(--pink));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .reason-card:hover::before { opacity: 1; }
+
+    .reason-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: rgba(155,89,255,.16);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .reason-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--cream);
+    }
+
+    /* ══════════════════════════════
+       FINALE
+    ══════════════════════════════ */
+    #finale { text-align: center; overflow: hidden; }
+    #fireworks { position: absolute; inset: 0; z-index: 0; }
+
+    .finale-content { position: relative; z-index: 1; }
+
+    .finale-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(64px, 13vw, 150px);
+      line-height: .88;
+      margin-bottom: 28px;
+      background: linear-gradient(135deg, var(--gold), var(--cream), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .finale-text {
+      font-size: clamp(16px, 2vw, 22px);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.9;
+    }
+
+    .finale-emoji {
+      font-size: 46px;
+      margin-top: 36px;
+      display: block;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-12px); } }
+
+    /* ── Shared reveal ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ══════════════════════════════
+   MOBILE ADAPTIVE
+══════════════════════════════ */
+
+/* 📱 Общие правки */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+
+  .cursor, .cursor-ring {
+    display: none;
+  }
+
+  section {
+    padding: 60px 20px;
+  }
+}
+
+/* 📱 HERO */
+@media (max-width: 768px) {
+  .hero-name {
+    font-size: clamp(60px, 18vw, 100px);
+  }
+
+  .hero-subtitle {
+    font-size: 16px;
+  }
+
+  .hero-sub2 {
+    font-size: 10px;
+  }
+
+  .hero-photos {
+    height: 260px;
+  }
+
+  .hero-card {
+    width: 140px;
+    height: 200px;
+  }
+
+  .hero-card.left {
+    left: 0;
+    top: 20px;
+    transform: rotate(-10deg);
+  }
+
+  .hero-card.right {
+    right: 0;
+    top: 40px;
+    transform: rotate(10deg);
+  }
+}
+
+/* 📱 LETTER */
+@media (max-width: 768px) {
+  .letter-body {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .letter-signature {
+    font-size: 16px;
+  }
+}
+
+/* 📱 PHOTOS GRID */
+@media (max-width: 768px) {
+  .photo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 📱 REASONS */
+@media (max-width: 768px) {
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reason-text {
+    font-size: 14px;
+  }
+}
+
+/* 📱 FINALE */
+@media (max-width: 768px) {
+  .finale-big {
+    font-size: 60px;
+  }
+
+  .finale-text {
+    font-size: 16px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="cursor"     id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<canvas id="particles"></canvas>
+
+<nav class="side-nav" id="sideNav">
+  <a href="#hero"    class="active" title="Начало"></a>
+  <a href="#letter"  title="Письмо"></a>
+  <a href="#photos"  title="Фото"></a>
+  <a href="#reasons" title="Причины"></a>
+  <a href="#finale"  title="Финал"></a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-tag">С днём рождения</div>
+  <h1 class="hero-name">ХАСИК</h1>
+  <p class="hero-subtitle">
+    для самой харизматичной,<br>яркой и неповторимой Саши на свете
+  </p>
+  <p class="hero-sub2">2 года дружбы · и дальше</p>
+  <div class="hero-photos">
+  <div class="hero-card left">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmg6MAmQkuaFCoAuQGT4C2zuczQMbcYp1Xiw&s" alt="Поздравление 1">
+  </div>
+  <div class="hero-card right">
+    <img src="https://cdn.donatov.blog/v6/assets/main/images/preview_68a5cdef1f4df2.34847798.webp" alt="Поздравление 2">
+  </div>
+</div>
+
+  <div class="scroll-hint">
+    <span>Листай</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══ LETTER ═══ -->
+<section id="letter">
+  <div class="section-label">Поздравляю (ﾉ´ヮ`)ﾉ*: ･ﾟ</div>
+  <div class="divider"></div>
+
+  <!--
+    ✏️ ИЗМEНИ ТЕКСТ ПИСЬМА ЗДЕСЬ
+  -->
+  <div class="letter-body reveal">
+    <p>
+      Саша, с днюхой! \(★ω★)/ <br>
+      <br>
+      Уже 18 (°□° ), я в шоке, что так быстро время идет ╥﹏╥ <br>
+      Короче,желаю тебе преодолеть все невзгоды и достичь всех своих целей <br>
+      Не бойся мечтать, ты способна на все (ﾉ◕ヮ◕)ﾉ*:･ﾟ✧ <br>
+      Не зацикливайся на прошлом и не бойся будущего,<br> живи настоящим и наслаждайся каждым хорошим моментом ♡♡♡ <br>
+      Вот так ты и заканчиваешь 11 класс (・人・), желаю успехов в универе и только попробуй после переезда не переписываться со мной хотя бы раз в месяц, я тебя найду и закопаю :D
+    </p>
+  </div>
+
+  <div class="letter-signature reveal">— Акмарал&nbsp;🤍</div>
+  <div class="divider"></div>
+</section>
+
+<!-- ═══ PHOTOS ═══ -->
+<section id="photos">
+  <div class="section-label">Наши воспоминания</div>
+  <h2 class="section-title reveal">2 года<br>в фотографиях</h2>
+  <p class="section-sub reveal">Наведи на карточку — увидишь фото ✨</p>
+
+  <div class="photo-grid" id="photoGrid"></div>
+
+  <div class="pagination" id="pagination">
+    <button class="page-btn" id="prevBtn" disabled>← Назад</button>
+    <div class="page-dots" id="pageDots"></div>
+    <button class="page-btn" id="nextBtn">Вперёд →</button>
+  </div>
+</section>
+
+<!-- ═══ REASONS ═══ -->
+<section id="reasons">
+  <div class="section-label"></div>
+  <h2 class="section-title reveal">Это не поспоришь<br>( ◡‿◡ *)</h2>
+  <div class="reasons-grid" id="reasonsGrid"></div>
+</section>
+
+<!-- ═══ FINALE ═══ -->
+<section id="finale">
+  <canvas id="fireworks"></canvas>
+  <div class="finale-content">
+    <div class="finale-big reveal">С ДНЁМ<br>РОЖДЕНИЯ</div>
+    <p class="finale-text reveal">
+      <!--
+        ✏️ ИЗМЕНИ ТЕКСТ ФИНАЛА ЗДЕСЬ
+      -->
+      
+    </p>
+    <span class="finale-emoji">🎂&nbsp;🎉&nbsp;✨</span>
+  </div>
+</section>
+
+<script>
+const PHOTOS = [
+  { date: "16 янв 2024",  src: "16янв.jpg" },
+  { date: "26 янв 2024",  src: "26янв.jpg" },
+  { date: "7 фев 2024",  src: "7фев.jpg" },
+  { date: "14 фев 2024",  src: "14фев.jpg" },
+  { date: "27 фев 2024",  src: "27фев.jpg" },
+  { date: "2 апр 2024",  src: "2апр.jpg" },
+  { date: "16 апр 2024",  src: "16апр.jpg" },
+  { date: "25 апр 2024",  src: "25апр.jpg" },
+  { date: "10 май 2024",  src: "10май.jpg" },
+  { date: "25 май 2024",  src: "25май.jpg" },
+  { date: "10 июн 2024",  src: "10июн.jpg" },
+  { date: "28 июн 2024",  src: "28июн.jpg" },
+  { date: "25 ноя 2024",  src: "25ноя.png" },
+  { date: "14 янв 2025",  src: "14янв2025.png" },
+  { date: "16 янв 2025",  src: "16янв2025.png" },
+  { date: "21 янв 2025",  src: "21янв2025.jpg" },
+  { date: "9 май 2025",  src: "9мая2025.png" },
+  { date: "9 авг 2025",  src: "9авг2025.jpg" },
+  { date: "29 ноя 2025",  src: "29ноя2025.png" },
+  { date: "14 март 2026",  src: "14мар2025.png" },
+];
+
+
+const REASONS = [
+  "Сегодня конечно день победы, но настоящая победа это твое рождение (^ω~)",
+  "Твоя красота нелегальна, как можно быть настолько ослепительной?✧✧✧",
+  "Ты как майонез с тобой все лучше (◕‿◕)" ,
+  "Микаса?(´･ᴗ･ ` )",
+  "Твоей самооценке даже Годжо должен позавидовать (─‿‿─)",
+  "Твоя фамилия случайно не Спилберг? Потому что ты расстопила лед в моем сердце",
+  "Ты не ушиблась? Когда падала с небес (*/。＼)",
+  "Простити, не бейте тапками за кринж (￣ ￣|||)",
+];
+
+const PER_PAGE = 5; 
+
+/* ════════════════════════════════════════
+   CURSOR
+   ════════════════════════════════════════ */
+const cursor     = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mx=0, my=0, rx=0, ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top  = my + 'px';
+});
+(function animRing() {
+  rx += (mx - rx) * .13;
+  ry += (my - ry) * .13;
+  cursorRing.style.left = rx + 'px';
+  cursorRing.style.top  = ry + 'px';
+  requestAnimationFrame(animRing);
+})();
+
+/* ════════════════════════════════════════
+   PARTICLES
+   ════════════════════════════════════════ */
+const pCv  = document.getElementById('particles');
+const pCtx = pCv.getContext('2d');
+const COLS = ['#00e5ff','#ff1f6e','#9b59ff','#f0c040'];
+
+function resizeP() { pCv.width = window.innerWidth; pCv.height = window.innerHeight; }
+resizeP(); window.addEventListener('resize', resizeP);
+
+const pts = Array.from({length:65}, () => ({
+  x: Math.random()*innerWidth,
+  y: Math.random()*innerHeight,
+  vx:(Math.random()-.5)*.38,
+  vy:(Math.random()-.5)*.38,
+  r: Math.random()*1.4+.3,
+  col: COLS[Math.floor(Math.random()*4)],
+  a: Math.random()*.35+.08,
+}));
+
+(function drawPts(){
+  pCtx.clearRect(0,0,pCv.width,pCv.height);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0) p.x=pCv.width;  if(p.x>pCv.width)  p.x=0;
+    if(p.y<0) p.y=pCv.height; if(p.y>pCv.height) p.y=0;
+    pCtx.beginPath();
+    pCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    pCtx.fillStyle=p.col+Math.round(p.a*255).toString(16).padStart(2,'0');
+    pCtx.fill();
+  });
+  requestAnimationFrame(drawPts);
+})();
+
+/* ════════════════════════════════════════
+   PHOTO CARDS + PAGINATION
+   ════════════════════════════════════════ */
+let page = 0;
+const totalPages = Math.ceil(PHOTOS.length / PER_PAGE);
+
+function renderPhotos() {
+  const grid  = document.getElementById('photoGrid');
+  const dots  = document.getElementById('pageDots');
+  const prev  = document.getElementById('prevBtn');
+  const next  = document.getElementById('nextBtn');
+  const start = page * PER_PAGE;
+  const slice = PHOTOS.slice(start, start + PER_PAGE);
+
+  grid.innerHTML = '';
+  slice.forEach((ph, i) => {
+    const n = start + i + 1;
+    const el = document.createElement('div');
+    el.className = 'photo-card';
+    const back = ph.src
+      ? `<img src="${ph.src}" alt="Фото ${n}" loading="lazy">`
+      : `<div class="card-placeholder">
+           <div class="ph-icon">📸</div>
+           <div class="ph-num">${String(n).padStart(2,'0')}</div>
+           <div style="font-size:11px;opacity:.5">${ph.date}</div>
+         </div>`;
+    el.innerHTML = `
+      <div class="card-inner">
+        <div class="card-front">
+          <div class="cc tl"></div><div class="cc tr"></div>
+          <div class="cc bl"></div><div class="cc br"></div>
+          <div class="card-num">${String(n).padStart(2,'0')}</div>
+          <div class="card-date">${ph.date}</div>
+          <div class="card-hint">наведи</div>
+        </div>
+        <div class="card-back">${back}</div>
+      </div>`;
+    grid.appendChild(el);
+  });
+
+  prev.disabled = page === 0;
+  next.disabled = page === totalPages - 1;
+
+  dots.innerHTML = '';
+  for (let i=0; i<totalPages; i++) {
+    const d = document.createElement('div');
+    d.className = 'page-dot' + (i===page?' active':'');
+    d.addEventListener('click', ()=>{ page=i; renderPhotos(); });
+    dots.appendChild(d);
+  }
+}
+
+document.getElementById('prevBtn').addEventListener('click', ()=>{ if(page>0){page--;renderPhotos();} });
+document.getElementById('nextBtn').addEventListener('click', ()=>{ if(page<totalPages-1){page++;renderPhotos();} });
+renderPhotos();
+
+/* ════════════════════════════════════════
+   REASONS
+   ════════════════════════════════════════ */
+const rGrid = document.getElementById('reasonsGrid');
+REASONS.forEach((txt,i)=>{
+  const c = document.createElement('div');
+  c.className = 'reason-card';
+  c.innerHTML = `<div class="reason-num">${String(i+1).padStart(2,'0')}</div>
+                 <div class="reason-text">${txt}</div>`;
+  rGrid.appendChild(c);
+});
+
+/* ════════════════════════════════════════
+   FIREWORKS
+   ════════════════════════════════════════ */
+const fwCv  = document.getElementById('fireworks');
+const fwCtx = fwCv.getContext('2d');
+
+function resizeFW() {
+  fwCv.width  = fwCv.parentElement.offsetWidth;
+  fwCv.height = fwCv.parentElement.offsetHeight;
+}
+resizeFW(); window.addEventListener('resize', resizeFW);
+
+class FW {
+  constructor(){ this.reset(); }
+  reset(){
+    this.x = Math.random()*fwCv.width;
+    this.y = Math.random()*fwCv.height*.55;
+    this.pts = Array.from({length:42},()=>{
+      const a=Math.random()*Math.PI*2, s=Math.random()*3.2+.8;
+      return {x:this.x,y:this.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,
+              a:1,col:COLS[Math.floor(Math.random()*4)],r:Math.random()*2+.8};
+    });
+    this.life=0; this.delay=Math.random()*180;
+  }
+  tick(){
+    if(this.delay--> 0 ) return;
+    this.life++;
+    this.pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.055;p.a-=.017;p.vx*=.98;});
+    if(this.life>85) this.reset();
+  }
+  draw(){
+    if(this.delay>0) return;
+    this.pts.forEach(p=>{
+      if(p.a<=0) return;
+      fwCtx.beginPath();
+      fwCtx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      fwCtx.fillStyle=p.col+Math.round(p.a*255).toString(16).padStart(2,'0');
+      fwCtx.fill();
+    });
+  }
+}
+
+const fws = Array.from({length:7},()=>new FW());
+let fwGo = false;
+
+(function animFW(){
+  if(!fwGo){ requestAnimationFrame(animFW); return; }
+  fwCtx.clearRect(0,0,fwCv.width,fwCv.height);
+  fws.forEach(f=>{f.tick();f.draw();});
+  requestAnimationFrame(animFW);
+})();
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL + OBSERVERS
+   ════════════════════════════════════════ */
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+const reasonObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.reason-card').forEach((c,i)=>{
+        setTimeout(()=>c.classList.add('visible'), i*75);
+      });
+    }
+  });
+},{threshold:.1});
+reasonObs.observe(rGrid);
+
+const finaleObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ fwGo=true; resizeFW(); } });
+},{threshold:.3});
+finaleObs.observe(document.getElementById('finale'));
+
+/* ════════════════════════════════════════
+   SIDE NAV ACTIVE
+   ════════════════════════════════════════ */
+const navLinks = document.querySelectorAll('.side-nav a');
+const navObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const link = document.querySelector(`.side-nav a[href="#${e.target.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('section').forEach(s=>navObs.observe(s));
+</script>
+</body>
+</html>
